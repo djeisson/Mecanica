@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AutoTech Mecânica – Serviços automotivos com diagnóstico computadorizado, revisão completa e garantia de serviço. Agende sua revisão agora!">
+<title>AutoTech Mecânica | Serviços Automotivos de Confiança</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A0A;
+  --dark:#111111;
+  --dark2:#1A1A1A;
+  --dark3:#222222;
+  --steel:#2A2A2A;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.14);
+  --red:#E31E24;
+  --red2:#FF3B41;
+  --red-glow:rgba(227,30,36,0.2);
+  --red-pale:rgba(227,30,36,0.07);
+  --orange:#F97316;
+  --yellow:#FACC15;
+  --white:#FFFFFF;
+  --text-white:#F5F5F5;
+  --text-light:#A0A0A0;
+  --text-mid:#6B6B6B;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --nav-h:72px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --radius:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--black);color:var(--text-white);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font-body);cursor:pointer;border:none;background:none}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;z-index:500;width:0%;background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow));transition:width 0.1s linear}
+
+/* NAV */
+nav{
+  position:fixed;top:3px;left:0;right:0;z-index:100;
+  height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;transition:all 0.4s var(--ease);
+}
+nav.scrolled{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);height:62px}
+.nav-logo{display:flex;align-items:center;gap:0.75rem}
+.nav-logo-icon{
+  width:38px;height:38px;border-radius:8px;
+  background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nav-logo-icon svg{width:22px;height:22px;stroke:#fff;fill:none}
+.nav-logo-name{font-family:var(--font-display);font-size:1.4rem;letter-spacing:0.06em;color:var(--white)}
+.nav-logo-name span{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:1.75rem;list-style:none}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--text-light);letter-spacing:0.06em;text-transform:uppercase;position:relative;transition:color 0.2s}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--red);transition:width 0.3s var(--ease)}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.btn-nav{padding:0.55rem 1.4rem;background:var(--red);color:#fff;border-radius:6px;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;box-shadow:0 2px 12px var(--red-glow)}
+.btn-nav:hover{background:var(--red2);transform:translateY(-1px);box-shadow:0 4px 20px var(--red-glow)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:26px;cursor:pointer}
+.hamburger span{height:2px;background:var(--white);transition:all 0.3s var(--ease);transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--dark);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;transform:translateY(-12px);transition:all 0.3s var(--ease)}
+.mob-menu.open{opacity:1;transform:none}
+.mob-menu a{font-family:var(--font-display);font-size:2.2rem;letter-spacing:0.1em;color:var(--white)}
+.mob-menu .btn-nav{font-size:1rem;padding:0.8rem 2.5rem}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding-top:var(--nav-h);
+  background:var(--black);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 80% at 60% 40%,black 0%,transparent 100%);
+}
+.hero-red-glow{position:absolute;right:-10%;top:10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(227,30,36,0.12) 0%,transparent 70%)}
+.hero-red-glow2{position:absolute;left:20%;bottom:-20%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,0.06) 0%,transparent 70%)}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:4rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:0.6rem;padding:0.4rem 1rem;background:var(--red-pale);border:1px solid rgba(227,30,36,0.25);border-radius:100px;font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--red2);margin-bottom:1.5rem}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);line-height:0.95;letter-spacing:0.04em;color:var(--white);margin-bottom:1.25rem}
+.hero h1 em{color:var(--red);font-style:normal;display:block}
+.hero-sub{font-size:1rem;color:var(--text-light);max-width:440px;line-height:1.8;margin-bottom:2.5rem;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{padding:0.95rem 2rem;background:var(--red);color:#fff;border-radius:6px;font-size:0.875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.25s var(--ease);box-shadow:0 4px 24px var(--red-glow)}
+.btn-primary:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(227,30,36,0.35)}
+.btn-ghost{padding:0.95rem 1.75rem;border:1px solid var(--border2);color:var(--text-light);border-radius:6px;font-size:0.875rem;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;transition:all 0.25s}
+.btn-ghost:hover{border-color:var(--red);color:var(--red);background:var(--red-pale)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.hs-num{font-family:var(--font-display);font-size:2.4rem;letter-spacing:0.04em;color:var(--white)}
+.hs-num em{color:var(--red);font-style:normal}
+.hs-lbl{font-size:0.7rem;color:var(--text-mid);letter-spacing:0.1em;text-transform:uppercase}
+.hero-visual{position:relative}
+.hero-car-box{
+  background:var(--dark2);border:1px solid var(--border);border-radius:16px;
+  padding:2rem;position:relative;overflow:hidden;
+}
+.hero-car-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--orange),transparent)}
+.hv-label{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-mid);margin-bottom:1.25rem;font-weight:500}
+.hv-car-icon{text-align:center;font-size:5rem;padding:1.5rem 0;position:relative}
+.hv-car-icon::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:0.4}
+.hv-items{display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem}
+.hv-row{display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.85rem;background:var(--dark3);border-radius:8px;font-size:0.82rem}
+.hv-row strong{color:var(--text-white);font-weight:500}
+.hv-status{font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:100px;font-weight:600}
+.status-ok{background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.2)}
+.status-warn{background:rgba(249,115,22,0.12);color:var(--orange);border:1px solid rgba(249,115,22,0.2)}
+.status-check{background:var(--red-pale);color:var(--red2);border:1px solid rgba(227,30,36,0.2)}
+.hero-badge-float{
+  position:absolute;bottom:-16px;right:-16px;
+  background:var(--dark3);border:1px solid var(--border);border-radius:12px;
+  padding:1rem 1.25rem;
+}
+.hbf-num{font-family:var(--font-display);font-size:1.8rem;color:var(--yellow)}
+.hbf-lbl{font-size:0.68rem;color:var(--text-mid);letter-spacing:0.06em;text-transform:uppercase}
+
+/* SECTIONS */
+.sec-inner{max-width:1200px;margin:0 auto;padding:7rem 5%}
+.eyebrow{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem}
+.eyebrow::before{content:'';width:18px;height:2px;background:var(--red)}
+.sec-title{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3.2rem);letter-spacing:0.04em;color:var(--white);line-height:1.05;margin-bottom:1rem}
+.sec-title em{color:var(--red);font-style:normal}
+.divider-red{width:40px;height:3px;background:linear-gradient(90deg,var(--red),var(--orange));border-radius:2px;margin:1.5rem 0}
+
+/* SOBRE */
+.sobre{background:var(--dark)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:4rem}
+.sobre-visual{
+  background:var(--dark2);border:1px solid var(--border);border-radius:16px;
+  min-height:380px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;font-size:8rem;
+}
+.sobre-visual::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--orange))}
+.sobre-visual::after{content:'';position:absolute;bottom:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--red-glow) 0%,transparent 70%)}
+.sobre-tag-badge{position:absolute;top:1.25rem;right:1.25rem;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--red2);border:1px solid rgba(227,30,36,0.25);padding:0.35rem 0.75rem;border-radius:100px;font-weight:700;background:var(--red-pale)}
+.sobre-text{font-size:0.98rem;color:var(--text-light);line-height:1.85;margin-bottom:1.1rem}
+.sobre-pills{display:flex;flex-wrap:wrap;gap:0.6rem;margin:1.5rem 0}
+.pill{padding:0.4rem 1rem;background:var(--dark2);border:1px solid var(--border);border-radius:100px;font-size:0.76rem;color:var(--text-light);transition:all 0.2s}
+.pill:hover{border-color:var(--red);color:var(--red);background:var(--red-pale)}
+.sobre-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.sobre-num{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;transition:all 0.3s var(--ease)}
+.sobre-num:hover{border-color:rgba(227,30,36,0.3);transform:translateY(-3px)}
+.sobre-num .n{font-family:var(--font-display);font-size:2rem;color:var(--red)}
+.sobre-num .l{font-size:0.68rem;color:var(--text-mid);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.2rem}
+
+/* SERVIÇOS */
+.servicos{background:var(--black)}
+.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem}
+.srv-card{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem 1.5rem;cursor:pointer;
+  transition:all 0.35s var(--ease);position:relative;overflow:hidden;
+}
+.srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform 0.4s var(--ease)}
+.srv-card:hover::before{transform:scaleX(1)}
+.srv-card:hover{border-color:rgba(227,30,36,0.25);transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,0.5)}
+.srv-icon{font-size:2.2rem;margin-bottom:1.25rem}
+.srv-card h3{font-family:var(--font-display);font-size:1.2rem;letter-spacing:0.06em;color:var(--white);margin-bottom:0.5rem}
+.srv-card p{font-size:0.8rem;color:var(--text-mid);line-height:1.7}
+.srv-details{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease),opacity 0.3s;opacity:0}
+.srv-card.expanded .srv-details{max-height:200px;opacity:1}
+.srv-details-inner{margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);font-size:0.76rem;color:var(--text-mid);line-height:1.7}
+.srv-more{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.72rem;font-weight:700;color:var(--red);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.8rem;transition:gap 0.2s}
+.srv-card:hover .srv-more{gap:0.6rem}
+
+/* DIFERENCIAIS */
+.difs{background:var(--dark)}
+.dif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.dif-card{
+  background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:2rem 1.75rem;text-align:center;transition:all 0.3s var(--ease);
+}
+.dif-card:hover{border-color:rgba(227,30,36,0.25);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.dif-icon-wrap{width:56px;height:56px;border-radius:14px;background:var(--red-pale);border:1px solid rgba(227,30,36,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-size:1.5rem}
+.dif-card h3{font-family:var(--font-display);font-size:1.1rem;letter-spacing:0.06em;color:var(--white);margin-bottom:0.4rem}
+.dif-card p{font-size:0.8rem;color:var(--text-mid);line-height:1.7}
+
+/* PROCESSO */
+.processo{background:var(--black)}
+.proc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.25rem;margin-top:3.5rem;position:relative}
+.proc-grid::before{content:'';position:absolute;top:26px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,var(--red),var(--orange),transparent);opacity:0.3;z-index:0}
+.proc-item{text-align:center;position:relative;z-index:1}
+.proc-num{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--dark2);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.2rem;color:var(--text-mid);
+  margin:0 auto 1.25rem;transition:all 0.4s;
+}
+.proc-item.active .proc-num{border-color:var(--red);color:var(--red);background:var(--red-pale);box-shadow:0 0 0 8px rgba(227,30,36,0.08)}
+.proc-item h3{font-family:var(--font-display);font-size:0.95rem;letter-spacing:0.08em;color:var(--white);text-transform:uppercase;margin-bottom:0.4rem}
+.proc-item p{font-size:0.76rem;color:var(--text-mid);line-height:1.6;max-width:180px;margin:0 auto}
+
+/* DEPOIMENTOS */
+.dep-sec{background:var(--dark)}
+.dep-carousel{position:relative;margin-top:3.5rem;overflow:hidden}
+.dep-track{display:flex;transition:transform 0.6s var(--ease)}
+.dep-slide{min-width:100%}
+.dep-inner{
+  max-width:680px;margin:0 auto;
+  background:var(--dark2);border:1px solid var(--border);border-radius:20px;padding:2.5rem;
+  position:relative;text-align:center;
+}
+.dep-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--orange),transparent);border-radius:20px 20px 0 0}
+.dep-quote{position:absolute;top:1rem;left:1.5rem;font-family:var(--font-display);font-size:5rem;color:rgba(227,30,36,0.07);line-height:1}
+.dep-stars{color:var(--yellow);letter-spacing:2px;margin-bottom:1.25rem;font-size:0.9rem}
+.dep-text{font-size:1.1rem;font-weight:300;color:var(--text-white);line-height:1.7;font-style:italic;margin-bottom:2rem;position:relative;z-index:1}
+.dep-author{display:flex;align-items:center;gap:1rem;justify-content:center}
+.dep-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:#fff;flex-shrink:0}
+.dep-name strong{display:block;font-size:0.9rem;font-weight:600;color:var(--white);text-align:left}
+.dep-name span{font-size:0.76rem;color:var(--text-mid);text-align:left;display:block}
+.dep-dots{display:flex;gap:0.5rem;justify-content:center;margin-top:1.75rem}
+.dep-dots button{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:all 0.3s}
+.dep-dots button.active{background:var(--red);width:24px;border-radius:4px}
+.dep-arrows{display:flex;gap:0.75rem;justify-content:center;margin-top:1rem}
+.dep-arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);color:var(--text-mid);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s}
+.dep-arrows button:hover{border-color:var(--red);color:var(--red);background:var(--red-pale)}
+
+/* FAQ */
+.faq-sec{background:var(--black)}
+.faq-list{max-width:720px;margin:3rem auto 0}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;text-align:left;padding:1.35rem 0;display:flex;justify-content:space-between;align-items:center;font-size:0.98rem;color:var(--text-white);font-weight:500;cursor:pointer;gap:1rem;transition:color 0.2s}
+.faq-q:hover{color:var(--red)}
+.faq-icon{font-size:1.1rem;color:var(--red);flex-shrink:0;transition:transform 0.35s var(--ease)}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease)}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.25rem}
+.faq-a p{font-size:0.9rem;color:var(--text-mid);line-height:1.8}
+
+/* CTA */
+.cta-sec{
+  background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);
+  position:relative;overflow:hidden;text-align:center;
+}
+.cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(227,30,36,0.12) 0%,transparent 70%)}
+.cta-inner{position:relative;z-index:1;padding:8rem 5%}
+.cta-title{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);line-height:1;margin-bottom:0.75rem;letter-spacing:0.04em}
+.cta-title em{color:var(--red);font-style:normal;display:block}
+.cta-sub{font-size:1rem;color:var(--text-mid);margin-bottom:2.5rem}
+.btn-cta{display:inline-block;padding:1.1rem 3rem;background:var(--red);color:#fff;border-radius:6px;font-size:1rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.25s var(--ease);box-shadow:0 6px 32px var(--red-glow)}
+.btn-cta:hover{background:var(--red2);transform:translateY(-3px);box-shadow:0 10px 44px rgba(227,30,36,0.4)}
+
+/* CONTATO */
+.contato-sec{background:var(--dark)}
+.contato-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start;margin-top:3.5rem}
+.contato-info h3{font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.04em;color:var(--white);margin-bottom:1rem}
+.contato-info p{font-size:0.95rem;color:var(--text-light);line-height:1.8;margin-bottom:2rem}
+.c-list{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+.c-item{display:flex;align-items:center;gap:0.9rem;font-size:0.9rem;color:var(--text-light)}
+.c-ico{width:40px;height:40px;border-radius:8px;background:var(--red-pale);border:1px solid rgba(227,30,36,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+.hor-box{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-top:1.5rem}
+.hor-box h4{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-mid);margin-bottom:0.75rem;font-weight:600}
+.hor-row{display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.4rem}
+.hor-row span:first-child{color:var(--text-mid)}
+.hor-row span:last-child{color:var(--text-white);font-weight:500}
+.form-box{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;position:relative;overflow:hidden}
+.form-box::before{content:'';display:block;height:3px;background:linear-gradient(90deg,var(--red),var(--orange));margin:-2.5rem -2.5rem 2rem;border-radius:16px 16px 0 0}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}
+.fg-full{grid-column:1/-1}
+.fgroup{display:flex;flex-direction:column;gap:0.4rem}
+.fgroup label{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-mid)}
+.fgroup input,.fgroup select,.fgroup textarea{padding:0.85rem 1rem;background:var(--dark3);border:1px solid var(--border);border-radius:8px;font-family:var(--font-body);font-size:0.9rem;color:var(--white);transition:all 0.2s;outline:none;-webkit-appearance:none}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:var(--text-mid)}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--red);background:rgba(227,30,36,0.04);box-shadow:0 0 0 3px rgba(227,30,36,0.1)}
+.fgroup input.err,.fgroup select.err,.fgroup textarea.err{border-color:#ef4444}
+.fgroup .ferr{font-size:0.7rem;color:#ef4444;display:none;margin-top:0.15rem}
+.fgroup .ferr.show{display:block}
+.fgroup textarea{resize:vertical;min-height:90px}
+.fgroup select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer}
+.fgroup select option{background:var(--dark3);color:var(--white)}
+.btn-submit{width:100%;padding:1rem;background:var(--red);color:#fff;border-radius:8px;font-size:0.9rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.5rem;transition:all 0.25s var(--ease);box-shadow:0 4px 20px var(--red-glow)}
+.btn-submit:hover:not(:disabled){background:var(--red2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(227,30,36,0.35)}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed}
+.form-success{display:none;text-align:center;padding:3rem 2rem}
+.form-success.show{display:block}
+.form-success svg{width:56px;height:56px;stroke:var(--red);margin:0 auto 1rem}
+.map-wrap{margin-top:2rem;border-radius:12px;overflow:hidden;border:1px solid var(--border);height:240px}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(1) contrast(0.8)}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;padding-bottom:3rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.fb-brand .fl{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem}
+.fb-brand .fl-icon{width:36px;height:36px;border-radius:8px;background:var(--red);display:flex;align-items:center;justify-content:center}
+.fb-brand .fl-icon svg{width:20px;height:20px;stroke:#fff;fill:none}
+.fb-brand .fl-name{font-family:var(--font-display);font-size:1.3rem;letter-spacing:0.06em;color:var(--white)}
+.fb-brand .fl-name em{color:var(--red);font-style:normal}
+.fb-brand p{font-size:0.875rem;color:var(--text-mid);line-height:1.8;max-width:250px;margin-bottom:1.25rem}
+.fb-soc{display:flex;gap:0.6rem}
+.fb-soc a{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--text-mid);transition:all 0.2s}
+.fb-soc a:hover{border-color:var(--red);color:var(--red);background:var(--red-pale)}
+footer h4{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-mid);margin-bottom:1.25rem;font-weight:700}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+footer ul a{font-size:0.875rem;color:var(--text-mid);transition:color 0.2s}
+footer ul a:hover{color:var(--red)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.78rem;color:var(--text-mid)}
+.footer-bottom a:hover{color:rgba(255,255,255,0.6)}
+
+/* WA / BACK TOP */
+.wa-float{position:fixed;bottom:5.5rem;right:2rem;z-index:200;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all 0.25s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:26px;height:26px;fill:#fff}
+.back-top{position:fixed;bottom:2rem;right:2rem;z-index:200;width:42px;height:42px;border-radius:50%;background:var(--dark3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1rem;opacity:0;pointer-events:none;transition:all 0.3s;box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--red);border-color:var(--red)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:0.1s}.rd2{transition-delay:0.2s}.rd3{transition-delay:0.3s}.rd4{transition-delay:0.4s}
+.hero-content>*{opacity:0;transform:translateY(20px);animation:hIn 0.8s var(--ease) forwards}
+.hero-content>*:nth-child(1){animation-delay:0.1s}.hero-content>*:nth-child(2){animation-delay:0.2s}.hero-content>*:nth-child(3){animation-delay:0.3s}.hero-content>*:nth-child(4){animation-delay:0.4s}.hero-content>*:nth-child(5){animation-delay:0.5s}
+.hero-visual{opacity:0;animation:hIn 1s var(--ease) 0.4s forwards}
+@keyframes hIn{to{opacity:1;transform:none}}
+
+/* CLIENTS */
+.clients-sec{background:var(--dark2);padding:3rem 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.clients-inner{max-width:1200px;margin:0 auto}
+.clients-label{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-mid);text-align:center;margin-bottom:1.5rem;font-weight:600}
+.clients-wrap{overflow:hidden;position:relative}
+.clients-wrap::before,.clients-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2}
+.clients-wrap::before{left:0;background:linear-gradient(90deg,var(--dark2),transparent)}
+.clients-wrap::after{right:0;background:linear-gradient(-90deg,var(--dark2),transparent)}
+.clients-track{display:flex;gap:2rem;align-items:center;animation:scroll 22s linear infinite;width:max-content}
+.clients-track:hover{animation-play-state:paused}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.cl-logo{background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1.75rem;font-family:var(--font-display);font-size:1rem;color:var(--text-mid);letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;transition:all 0.2s;min-width:140px;text-align:center}
+.cl-logo:hover{border-color:rgba(227,30,36,0.3);color:var(--white)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.srv-grid{grid-template-columns:repeat(2,1fr)}.footer-top{grid-template-columns:1fr 1fr;gap:2.5rem}}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}.hero-visual{display:none}
+  .sobre-grid,.contato-grid{grid-template-columns:1fr;gap:2.5rem}
+  .dif-grid{grid-template-columns:1fr 1fr}.proc-grid{grid-template-columns:repeat(3,1fr)}
+  .proc-grid::before{display:none}
+  .nav-links,.btn-nav{display:none!important}.hamburger{display:flex}.mob-menu{display:flex}
+}
+@media(max-width:600px){
+  .srv-grid{grid-template-columns:1fr}.dif-grid{grid-template-columns:1fr}
+  .proc-grid{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}.sobre-nums{grid-template-columns:1fr 1fr}
+  .hero-stats{flex-direction:column;gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="nav-logo-name">Auto<span>Tech</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="btn-nav">Agendar revisão</a>
+  <div class="hamburger" id="hamburger" role="button" aria-expanded="false"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="#sobre" class="ml">Sobre</a><a href="#servicos" class="ml">Serviços</a>
+  <a href="#processo" class="ml">Processo</a><a href="#contato" class="ml">Contato</a>
+  <a href="#contato" class="btn-nav">Agendar revisão</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-bg"></div><div class="hero-red-glow"></div><div class="hero-red-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Oficina mecânica de confiança</div>
+      <h1>SEU CARRO <em>NAS MÃOS CERTAS.</em></h1>
+      <p class="hero-sub">Diagnóstico computadorizado, mecânicos certificados e transparência total em cada serviço. Seu veículo bem cuidado, você tranquilo.</p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary">Agendar revisão</a>
+        <a href="#servicos" class="btn-ghost">Ver serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-num">20<em>+</em></div><div class="hs-lbl">anos no mercado</div></div>
+        <div><div class="hs-num">8K<em>+</em></div><div class="hs-lbl">veículos atendidos</div></div>
+        <div><div class="hs-num">100<em>%</em></div><div class="hs-lbl">garantia de serviço</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-car-box">
+        <div class="hv-label">Diagnóstico em tempo real</div>
+        <div class="hv-car-icon">🚗</div>
+        <div class="hv-items">
+          <div class="hv-row"><strong>Motor</strong><span class="hv-status status-ok">✓ Normal</span></div>
+          <div class="hv-row"><strong>Freios</strong><span class="hv-status status-warn">⚠ Verificar</span></div>
+          <div class="hv-row"><strong>Suspensão</strong><span class="hv-status status-ok">✓ Normal</span></div>
+          <div class="hv-row"><strong>Óleo</strong><span class="hv-status status-check">✕ Trocar</span></div>
+          <div class="hv-row"><strong>Ar-Condicionado</strong><span class="hv-status status-ok">✓ Normal</span></div>
+        </div>
+      </div>
+      <div class="hero-badge-float">
+        <div class="hbf-num">⭐ 4.9</div>
+        <div class="hbf-lbl">+800 avaliações</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<div class="clients-sec">
+  <div class="clients-inner">
+    <div class="clients-label">Marcas que atendemos</div>
+    <div class="clients-wrap">
+      <div class="clients-track">
+        <div class="cl-logo">Volkswagen</div><div class="cl-logo">Chevrolet</div>
+        <div class="cl-logo">Fiat</div><div class="cl-logo">Ford</div>
+        <div class="cl-logo">Toyota</div><div class="cl-logo">Honda</div>
+        <div class="cl-logo">Hyundai</div><div class="cl-logo">Jeep</div>
+        <div class="cl-logo">Volkswagen</div><div class="cl-logo">Chevrolet</div>
+        <div class="cl-logo">Fiat</div><div class="cl-logo">Ford</div>
+        <div class="cl-logo">Toyota</div><div class="cl-logo">Honda</div>
+        <div class="cl-logo">Hyundai</div><div class="cl-logo">Jeep</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sec-inner">
+    <div class="reveal"><p class="eyebrow">Quem somos</p><h2 class="sec-title">Tradição, técnica e <em>honestidade</em></h2><div class="divider-red"></div></div>
+    <div class="sobre-grid">
+      <div class="reveal sobre-visual">
+        <span class="sobre-tag-badge">Desde 2004</span>
+        🔧
+      </div>
+      <div>
+        <div class="reveal"><p class="eyebrow">AutoTech Mecânica</p><h3 class="sec-title" style="font-size:1.75rem;letter-spacing:0">Mais de 20 anos cuidando do seu veículo com excelência</h3></div>
+        <div class="reveal rd1">
+          <p class="sobre-text">A AutoTech Mecânica nasceu com um propósito simples: oferecer um serviço automotivo honesto, eficiente e acessível. Com mais de 20 anos no mercado, construímos nossa reputação na base da transparência — você sabe exatamente o que será feito, por quanto e por quê.</p>
+          <p class="sobre-text">Nossa equipe é formada por mecânicos certificados com experiência em veículos nacionais e importados, utilizando equipamentos de diagnóstico modernos e peças originais ou de primeira linha.</p>
+          <div class="sobre-pills">
+            <span class="pill">Diagnóstico computadorizado</span>
+            <span class="pill">Mecânicos certificados</span>
+            <span class="pill">Peças originais</span>
+            <span class="pill">Garantia de serviço</span>
+            <span class="pill">Orçamento sem compromisso</span>
+          </div>
+        </div>
+        <div class="sobre-nums reveal rd2">
+          <div class="sobre-num"><div class="n">20+</div><div class="l">anos de mercado</div></div>
+          <div class="sobre-num"><div class="n">8K+</div><div class="l">veículos atendidos</div></div>
+          <div class="sobre-num"><div class="n">100%</div><div class="l">garantia</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="sec-inner">
+    <div class="reveal"><p class="eyebrow">O que fazemos</p><h2 class="sec-title">Nossos <em>serviços</em></h2><div class="divider-red"></div><p style="color:var(--text-mid);font-size:0.95rem;max-width:500px">Clique em cada card para saber mais sobre o serviço</p></div>
+    <div class="srv-grid">
+      <div class="srv-card reveal" data-srv><div class="srv-icon">🔍</div><h3>Diagnóstico Eletrônico</h3><p>Scanner computadorizado de todos os sistemas do veículo.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Utilizamos scanners de última geração para ler os códigos de falha de todos os módulos eletrônicos do veículo — motor, câmbio, ABS, airbag e mais. Diagnóstico preciso antes de qualquer intervenção.</div></div></div>
+      <div class="srv-card reveal rd1" data-srv><div class="srv-icon">🛢</div><h3>Troca de Óleo</h3><p>Óleo e filtros originais com descarte ecológico responsável.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Realizamos a troca de óleo com os lubrificantes recomendados pelo fabricante do seu veículo. Sempre com filtro novo, inspeção visual completa e revisão do próximo intervalo.</div></div></div>
+      <div class="srv-card reveal rd2" data-srv><div class="srv-icon">🛞</div><h3>Freios e Suspensão</h3><p>Pastilhas, discos, amortecedores e geometria de roda.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Verificamos e substituímos pastilhas, discos, tambores e fluido de freio. Na suspensão, checamos amortecedores, buchas, terminais e realizamos alinhamento e balanceamento completo.</div></div></div>
+      <div class="srv-card reveal rd3" data-srv><div class="srv-icon">❄️</div><h3>Ar-Condicionado</h3><p>Recarga de gás, higienização e reparo completo do sistema.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Diagnóstico de vazamentos, recarga de gás R134a ou R1234yf, substituição de compressor, filtro de cabine e higienização antibacteriana do sistema de climatização.</div></div></div>
+      <div class="srv-card reveal" data-srv><div class="srv-icon">⚡</div><h3>Sistema Elétrico</h3><p>Bateria, alternador, motor de partida e chicotes elétricos.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Identificamos e solucionamos falhas elétricas com equipamentos modernos. Testes de bateria, carga do alternador, circuitos de iluminação, sensor e instalações elétricas em geral.</div></div></div>
+      <div class="srv-card reveal rd1" data-srv><div class="srv-icon">⚙️</div><h3>Revisão Completa</h3><p>Check-up preventivo de todos os itens de segurança e desgaste.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Revisão dos 30, 60 e 90 mil km seguindo o manual do fabricante. Inclui fluidos, filtros, correias, velas, cabos e verificação de todos os sistemas de segurança e conforto.</div></div></div>
+      <div class="srv-card reveal rd2" data-srv><div class="srv-icon">🔩</div><h3>Motor e Câmbio</h3><p>Retífica, retoque de cabeçote e manutenção preventiva.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Desmontagem, avaliação e reconstrução de motores e câmbios. Troca de correia dentada, retoque de cabeçote, vedações e serviços de alta complexidade com garantia estendida.</div></div></div>
+      <div class="srv-card reveal rd3" data-srv><div class="srv-icon">🏎</div><h3>Injeção Eletrônica</h3><p>Limpeza de bicos, reprogramação e substituição de sensores.</p><span class="srv-more">Saiba mais →</span><div class="srv-details"><div class="srv-details-inner">Limpeza ultrassônica de bicos injetores, substituição de sensores (MAP, MAF, lambda, TPS), reprogramação da central eletrônica e ajuste de mapa de combustível.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="difs" id="diferenciais" style="background:var(--dark)">
+  <div class="sec-inner">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto"><p class="eyebrow" style="justify-content:center">Por que nos escolher</p><h2 class="sec-title">Nossos <em>diferenciais</em></h2><div class="divider-red" style="margin:1.5rem auto"></div></div>
+    <div class="dif-grid">
+      <div class="dif-card reveal"><div class="dif-icon-wrap">🔬</div><h3>Diagnóstico Preciso</h3><p>Scanner computadorizado de última geração em todos os sistemas do veículo antes de qualquer serviço.</p></div>
+      <div class="dif-card reveal rd1"><div class="dif-icon-wrap">💰</div><h3>Orçamento Transparente</h3><p>Você recebe o orçamento detalhado antes de qualquer aprovação. Sem surpresas na hora de pagar.</p></div>
+      <div class="dif-card reveal rd2"><div class="dif-icon-wrap">🛡</div><h3>Garantia de Serviço</h3><p>Todos os serviços têm garantia de peças e mão de obra. Problema voltou? A gente resolve sem custo.</p></div>
+      <div class="dif-card reveal"><div class="dif-icon-wrap">⏱</div><h3>Prazo Cumprido</h3><p>Valorizamos seu tempo. Informamos a previsão realista e cumprimos o que prometemos.</p></div>
+      <div class="dif-card reveal rd1"><div class="dif-icon-wrap">🔧</div><h3>Mecânicos Certificados</h3><p>Equipe treinada, atualizada e especializada nas principais marcas do mercado nacional e importado.</p></div>
+      <div class="dif-card reveal rd2"><div class="dif-icon-wrap">📱</div><h3>Atendimento Digital</h3><p>Acompanhe seu veículo pelo WhatsApp. Fotos, vídeos e atualizações em tempo real durante o serviço.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="processo" id="processo">
+  <div class="sec-inner">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto"><p class="eyebrow" style="justify-content:center">Como trabalhamos</p><h2 class="sec-title">Seu carro em <em>boas mãos</em></h2><div class="divider-red" style="margin:1.5rem auto"></div></div>
+    <div class="proc-grid">
+      <div class="proc-item reveal active"><div class="proc-num">01</div><h3>Recepção</h3><p>Seu veículo é recebido com check-list de entrada documentando o estado atual.</p></div>
+      <div class="proc-item reveal rd1"><div class="proc-num">02</div><h3>Diagnóstico</h3><p>Scanner eletrônico e inspeção visual completa para identificar o problema com precisão.</p></div>
+      <div class="proc-item reveal rd2"><div class="proc-num">03</div><h3>Orçamento</h3><p>Você recebe o orçamento detalhado e decide o que autorizar. Sem pressão.</p></div>
+      <div class="proc-item reveal rd3"><div class="proc-num">04</div><h3>Execução</h3><p>Serviço realizado com peças de qualidade e mão de obra especializada.</p></div>
+      <div class="proc-item reveal rd4"><div class="proc-num">05</div><h3>Entrega</h3><p>Veículo testado, limpo e entregue com relatório completo do que foi feito.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="dep-sec" id="depoimentos">
+  <div class="sec-inner">
+    <div class="reveal" style="text-align:center"><p class="eyebrow" style="justify-content:center">Depoimentos</p><h2 class="sec-title">O que nossos <em>clientes</em> dizem</h2><div class="divider-red" style="margin:1.5rem auto"></div></div>
+    <div class="dep-carousel reveal">
+      <div class="dep-track" id="dep-track">
+        <div class="dep-slide"><div class="dep-inner"><div class="dep-quote">"</div><div class="dep-stars">★★★★★</div><p class="dep-text">"Levei meu carro com um problema que outras oficinas não conseguiram identificar. Na AutoTech fizeram o diagnóstico eletrônico e resolveram em um dia. Transparência total no orçamento e preço justo."</p><div class="dep-author"><div class="dep-avatar">RM</div><div class="dep-name"><strong>R. Moreira</strong><span>Chevrolet Onix – Revisão completa</span></div></div></div></div>
+        <div class="dep-slide"><div class="dep-inner"><div class="dep-quote">"</div><div class="dep-stars">★★★★★</div><p class="dep-text">"Confio essa oficina com meus olhos fechados. Já atendo meu carro aqui há 8 anos. Sempre me mandam foto e vídeo do que encontraram antes de fazer qualquer coisa. Isso é respeito ao cliente."</p><div class="dep-author"><div class="dep-avatar">CF</div><div class="dep-name"><strong>C. Fonseca</strong><span>Toyota Corolla – Cliente desde 2016</span></div></div></div></div>
+        <div class="dep-slide"><div class="dep-inner"><div class="dep-quote">"</div><div class="dep-stars">★★★★★</div><p class="dep-text">"O ar-condicionado do meu carro parou de funcionar no verão. Fui à AutoTech, eles diagnosticaram em horas, trocaram o compressor e ficou melhor que novo. Prazo cumprido e garantia de 6 meses."</p><div class="dep-author"><div class="dep-avatar">JB</div><div class="dep-name"><strong>J. Batista</strong><span>Fiat Argo – Ar-condicionado</span></div></div></div></div>
+        <div class="dep-slide"><div class="dep-inner"><div class="dep-quote">"</div><div class="dep-stars">★★★★★</div><p class="dep-text">"Preço honesto, serviço rápido e equipe super atenciosa. Mandaram fotos do serviço sendo feito pelo WhatsApp, o que me deu muita segurança. Com certeza voltarei e já indiquei para toda a família."</p><div class="dep-author"><div class="dep-avatar">AP</div><div class="dep-name"><strong>A. Pereira</strong><span>VW Polo – Freios e suspensão</span></div></div></div></div>
+      </div>
+      <div class="dep-dots" id="dep-dots"></div>
+      <div class="dep-arrows"><button id="dep-prev">←</button><button id="dep-next">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec" id="faq">
+  <div class="sec-inner">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto"><p class="eyebrow" style="justify-content:center">Dúvidas frequentes</p><h2 class="sec-title">Perguntas <em>frequentes</em></h2><div class="divider-red" style="margin:1.5rem auto"></div></div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q"><span>Vocês fazem orçamento sem compromisso?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Sim! O diagnóstico e orçamento são gratuitos. Você recebe todas as informações do que seu veículo precisa com os respectivos valores, e só autoriza o que quiser. Sem pressão e sem surpresas.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Os serviços têm garantia?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Todos os nossos serviços têm garantia de mão de obra e peças. O prazo varia de acordo com o serviço: trocas de óleo têm garantia até a próxima troca, serviços mecânicos geralmente 6 meses ou 10.000 km, e reparos elétricos 90 dias. Pergunta na recepção o prazo específico do seu serviço.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Trabalham com peças originais?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Trabalhamos com peças originais ou de primeira linha (de fabricantes homologados pelas montadoras). Você escolhe a opção que preferir, e apresentamos os preços e diferenças de cada uma antes da aprovação.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Preciso agendar ou posso chegar sem hora marcada?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Recomendamos o agendamento para garantirmos disponibilidade de mecânico e box para seu veículo, mas também atendemos sem agendamento, sujeito à disponibilidade do dia. Para serviços mais complexos, o agendamento é fundamental.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Quanto tempo demora uma revisão completa?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Uma revisão preventiva completa leva em média 4 a 6 horas. Se houver necessidade de peças que não temos em estoque, pode estender para o próximo dia útil. Sempre avisamos com antecedência e mantemos contato pelo WhatsApp.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Atendem finais de semana?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Atendemos de segunda a sexta das 8h às 18h e aos sábados das 8h às 13h. Fora desse horário, você pode fazer seu agendamento pelo formulário ou WhatsApp que responderemos no próximo dia útil.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Vocês buscam o veículo?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Sim! Para clientes da região, oferecemos serviço de coleta e entrega do veículo. Entre em contato para verificar disponibilidade e raio de atendimento. O serviço pode ter taxa dependendo da distância.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Quais formas de pagamento aceitam?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Aceitamos dinheiro, Pix, débito e crédito nas principais bandeiras. No cartão de crédito, parcelamos em até 10x para serviços acima de R$300. Também aceitamos vale-refeição e alimentação para pagamento de serviços.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div class="cta-title reveal">SEU CARRO MERECE<em>O MELHOR CUIDADO.</em></div>
+    <p class="cta-sub reveal rd1">Agende agora e receba diagnóstico gratuito na primeira visita.</p>
+    <a href="#contato" class="btn-cta reveal rd2">Agendar revisão agora</a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato-sec" id="contato">
+  <div class="sec-inner">
+    <div class="reveal"><p class="eyebrow">Fale conosco</p><h2 class="sec-title">Agende sua <em>revisão</em></h2><div class="divider-red"></div></div>
+    <div class="contato-grid">
+      <div class="reveal">
+        <h3>Estamos prontos para atender</h3>
+        <p>Preencha o formulário e entraremos em contato em até 2 horas. Orçamento gratuito e sem compromisso!</p>
+        <div class="c-list">
+          <div class="c-item"><div class="c-ico">📍</div><span>Rua das Indústrias, 450 – Jardim Industrial, São Paulo – SP</span></div>
+          <div class="c-item"><div class="c-ico">📞</div><span>(11) 3333-4444</span></div>
+          <div class="c-item"><div class="c-ico">💬</div><span>(11) 99999-4444 (WhatsApp)</span></div>
+          <div class="c-item"><div class="c-ico">✉️</div><span>contato@autotechmecanica.com.br</span></div>
+        </div>
+        <div class="hor-box">
+          <h4>Horário de funcionamento</h4>
+          <div class="hor-row"><span>Segunda a Sexta</span><span>08:00 – 18:00</span></div>
+          <div class="hor-row"><span>Sábado</span><span>08:00 – 13:00</span></div>
+          <div class="hor-row"><span>Domingo e Feriados</span><span>Fechado</span></div>
+        </div>
+        <div class="map-wrap" style="margin-top:1.5rem">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.2!2d-46.6544!3d-23.5614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sSão%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1703848827843!5m2!1spt-BR!2sbr" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização AutoTech"></iframe>
+        </div>
+      </div>
+      <div class="reveal rd1">
+        <div class="form-box">
+          <form id="contact-form" novalidate>
+            <div class="fg">
+              <div class="fgroup"><label for="nome">Nome</label><input type="text" id="nome" placeholder="Seu nome completo"><span class="ferr" id="nome-err">Informe seu nome.</span></div>
+              <div class="fgroup"><label for="tel">Telefone/WhatsApp</label><input type="tel" id="tel" placeholder="(11) 99999-9999"><span class="ferr" id="tel-err">Informe seu telefone.</span></div>
+              <div class="fgroup"><label for="email">E-mail</label><input type="email" id="email" placeholder="seu@email.com"><span class="ferr" id="email-err">E-mail inválido.</span></div>
+              <div class="fgroup"><label for="veiculo">Veículo</label><input type="text" id="veiculo" placeholder="Marca, modelo e ano"><span class="ferr" id="veiculo-err">Informe seu veículo.</span></div>
+              <div class="fgroup fg-full"><label for="servico">Serviço de interesse</label>
+                <select id="servico"><option value="">Selecione um serviço...</option><option>Diagnóstico Eletrônico</option><option>Troca de Óleo</option><option>Freios e Suspensão</option><option>Ar-Condicionado</option><option>Sistema Elétrico</option><option>Revisão Completa</option><option>Motor e Câmbio</option><option>Injeção Eletrônica</option><option>Não sei / Outros</option></select>
+                <span class="ferr" id="servico-err">Selecione um serviço.</span>
+              </div>
+              <div class="fgroup fg-full"><label for="msg">Descreva o problema (opcional)</label><textarea id="msg" placeholder="Conte o que está acontecendo com seu veículo..."></textarea></div>
+            </div>
+            <button type="submit" class="btn-submit" id="sbtn">Solicitar orçamento gratuito</button>
+          </form>
+          <div class="form-success" id="form-success">
+            <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" stroke-width="2"/><path d="M18 30l9 9 15-16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 style="font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.04em;color:var(--white);margin-bottom:0.75rem">SOLICITAÇÃO ENVIADA!</h3>
+            <p style="color:var(--text-mid);font-size:0.92rem">Entraremos em contato em até 2 horas. Seu carro vai ficar em ótimas mãos! 🔧</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="fb-brand">
+        <div class="fl"><div class="fl-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fl-name">Auto<em>Tech</em></div></div>
+        <p>Mecânica de confiança com 20 anos de experiência, diagnóstico computadorizado e garantia em todos os serviços.</p>
+        <div class="fb-soc">
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="https://wa.me/5511999994444" target="_blank" aria-label="WhatsApp">💬</a>
+          <a href="https://maps.google.com" target="_blank" aria-label="Google Maps">📍</a>
+        </div>
+      </div>
+      <div><h4>Navegação</h4><ul><li><a href="#sobre">Sobre nós</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#processo">Como trabalhamos</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Serviços</h4><ul><li><a href="#servicos">Diagnóstico eletrônico</a></li><li><a href="#servicos">Troca de óleo</a></li><li><a href="#servicos">Freios e suspensão</a></li><li><a href="#servicos">Ar-condicionado</a></li><li><a href="#servicos">Revisão completa</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="tel:1133334444">(11) 3333-4444</a></li><li><a href="https://wa.me/5511999994444">(11) 99999-4444</a></li><li><a href="mailto:contato@autotechmecanica.com.br">contato@autotech...</a></li><li><a href="#">São Paulo – SP</a></li><li><a href="#">Política de Privacidade</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 AutoTech Mecânica. Todos os direitos reservados.</span>
+      <a href="#">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5511999994444" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<button class="back-top" id="back-top" aria-label="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+(function(){
+  var pb=document.getElementById('prog');
+  var nav=document.getElementById('navbar');
+  var bt=document.getElementById('back-top');
+  window.addEventListener('scroll',function(){
+    var pct=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
+    pb.style.width=pct+'%';
+    nav.classList.toggle('scrolled',window.scrollY>40);
+    bt.classList.toggle('show',window.scrollY>400);
+  },{passive:true});
+
+  var ham=document.getElementById('hamburger'),mob=document.getElementById('mob-menu');
+  ham.addEventListener('click',function(){
+    var o=ham.classList.toggle('open');
+    mob.classList.toggle('open',o);ham.setAttribute('aria-expanded',String(o));
+    document.body.style.overflow=o?'hidden':'';
+  });
+  document.querySelectorAll('.ml,.mob-menu .btn-nav').forEach(function(el){
+    el.addEventListener('click',function(){ham.classList.remove('open');mob.classList.remove('open');ham.setAttribute('aria-expanded','false');document.body.style.overflow='';});
+  });
+
+  var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+
+  var po=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('active');});},{threshold:0.5});
+  document.querySelectorAll('.proc-item').forEach(function(el){po.observe(el);});
+
+  document.querySelectorAll('[data-srv]').forEach(function(c){
+    c.addEventListener('click',function(){
+      var open=c.classList.contains('expanded');
+      document.querySelectorAll('[data-srv]').forEach(function(x){x.classList.remove('expanded');});
+      if(!open)c.classList.add('expanded');
+    });
+  });
+
+  var dt=document.getElementById('dep-track'),dd=document.getElementById('dep-dots');
+  var cnt=dt.children.length,cur=0,aT;
+  for(var i=0;i<cnt;i++){var b=document.createElement('button');b.setAttribute('aria-label','Dep '+(i+1));dd.appendChild(b);}
+  function goTo(n){cur=(n+cnt)%cnt;dt.style.transform='translateX(-'+cur*100+'%)';dd.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('active',i===cur);});}
+  goTo(0);
+  document.getElementById('dep-prev').addEventListener('click',function(){goTo(cur-1);rst();});
+  document.getElementById('dep-next').addEventListener('click',function(){goTo(cur+1);rst();});
+  function rst(){clearInterval(aT);aT=setInterval(function(){goTo(cur+1);},5000);}rst();
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.closest('.faq-item'),open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!open)item.classList.add('open');
+    });
+  });
+
+  var form=document.getElementById('contact-form'),sbtn=document.getElementById('sbtn'),succ=document.getElementById('form-success');
+  function fe(id,s){var e=document.getElementById(id+'-err');e&&e.classList.toggle('show',s);var i=document.getElementById(id);i&&i.classList.toggle('err',s);}
+  function validate(){
+    var ok=true;
+    var n=document.getElementById('nome'),t=document.getElementById('tel'),e=document.getElementById('email'),v=document.getElementById('veiculo'),s=document.getElementById('servico');
+    if(!n.value.trim()||n.value.trim().length<2){fe('nome',true);ok=false;}else fe('nome',false);
+    if(!t.value.trim()||t.value.trim().length<8){fe('tel',true);ok=false;}else fe('tel',false);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){fe('email',true);ok=false;}else fe('email',false);
+    if(!v.value.trim()){fe('veiculo',true);ok=false;}else fe('veiculo',false);
+    if(!s.value){fe('servico',true);ok=false;}else fe('servico',false);
+    return ok;
+  }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();if(!validate())return;
+    sbtn.textContent='Enviando...';sbtn.disabled=true;
+    setTimeout(function(){form.style.display='none';succ.classList.add('show');},1400);
+  });
+  var tel=document.getElementById('tel');
+  tel.addEventListener('input',function(){var v=tel.value.replace(/\D/g,'');if(v.length<=2)v='('+v;else if(v.length<=6)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length<=10)v='('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);else v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7,11);tel.value=v;});
+})();
+</script>
+</body>
+</html>
